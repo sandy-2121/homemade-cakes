@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { invalidate } from "@react-three/fiber";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
@@ -30,6 +30,13 @@ export default function HowItsMade() {
   const pctRef = useRef(null);
   const barRef = useRef(null);
   const [step, setStep] = useState(0);
+  const [near, setNear] = useState(false); // only create the 3D scene when this section is close to the screen
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "100% 0px" });
+    io.observe(section.current);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -89,7 +96,7 @@ export default function HowItsMade() {
 
       {/* 3D cake — full section on desktop, middle band on phones */}
       <div className="absolute inset-x-0 top-[30%] bottom-[24%] md:inset-0">
-        <CakeBuild progressRef={progress} />
+        {near && <CakeBuild progressRef={progress} />}
       </div>
 
       {/* left: story */}

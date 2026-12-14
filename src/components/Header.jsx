@@ -127,8 +127,8 @@ export default function Header() {
           </div>
           <div className="menu-aside">
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.4em] opacity-60">Order</p>
-            <p className="text-base">Phone / WhatsApp — add number</p>
-            <p className="text-base">Address — add here</p>
+            <p className="text-base">+91 99424 71993</p>
+            <p className="text-base">Jigani, Anekal, Bangalore - 560083</p>
           </div>
         </div>
       </nav>

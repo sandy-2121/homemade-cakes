@@ -325,15 +325,15 @@ export default function CakeBuild({ progressRef }) {
   return (
     <Canvas
       frameloop="demand"
-      dpr={[1, 2]}
+      dpr={[1, 1.5]} // capped: iPhones have 3x screens and run out of memory at full resolution
       camera={{ fov: 35, position: [0, 2, 6] }}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
     >
       <hemisphereLight args={["#fff8ee", "#c9a07a", 1.5]} />
       <directionalLight position={[4, 6, 4]} intensity={2.2} />
       <directionalLight position={[-5, 3, -2]} intensity={0.5} color="#ffe2c4" />
       <Cake progressRef={progressRef} />
-      <ContactShadows position={[0, -0.93, 0]} opacity={0.35} blur={2.8} scale={7} far={2} />
+      <ContactShadows position={[0, -0.93, 0]} opacity={0.35} blur={2.8} scale={7} far={2} resolution={256} />
     </Canvas>
   );
 }
