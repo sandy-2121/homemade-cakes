@@ -1,0 +1,118 @@
+/* ---------- film strips (celluloid) ---------- */
+
+.strips {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 28px);
+  /* soft fade at the top and bottom edges */
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.strip {
+  width: clamp(170px, 17vw, 270px);
+  overflow: hidden;
+  rotate: -4deg;
+  filter: drop-shadow(0 18px 30px rgba(40, 20, 10, 0.28));
+}
+.strip:nth-child(2) {
+  margin-top: -12%;
+  rotate: 3deg;
+}
+
+/* the moving film: holds the photos twice, slides up by exactly one set, then loops */
+.track {
+  display: flex;
+  flex-direction: column;
+  /* longhands on purpose: CSS modules only rename the keyframes reliably this way */
+  animation-name: filmUp;
+  animation-duration: var(--speed, 40s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: var(--delay, 0s);
+}
+.strip:hover .track {
+  animation-play-state: paused;
+}
+@keyframes filmUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* one frame of film: dark celluloid with sprocket holes down both sides */
+.frame {
+  position: relative;
+  padding: 12px 30px;
+  background: #1f1512;
+}
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='26' viewBox='0 0 12 26'%3E%3Crect x='1' y='7' width='10' height='12' rx='2.5' fill='%23f6eadf' fill-opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 12px 26px;
+  background-repeat: repeat-y;
+}
+.frame::before {
+  left: 9px;
+}
+.frame::after {
+  right: 9px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #3a2a24;
+}
+.photo img {
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+.frame:hover .photo img {
+  transform: scale(1.06);
+}
+
+.label {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(31, 21, 18, 0.72);
+  color: #f6eadf;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 0.35s ease, translate 0.35s ease;
+}
+.frame:hover .label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 767px) {
+  .strip {
+    width: 44vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

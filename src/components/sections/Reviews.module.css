@@ -1,0 +1,19 @@
+/* floating doodles in the reviews section */
+.doodle {
+  /* longhands on purpose: CSS modules rename the keyframes reliably this way */
+  animation-name: bob;
+  animation-duration: 3.2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes bob {
+  to {
+    translate: 0 -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle {
+    animation: none;
+  }
+}

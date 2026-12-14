@@ -1,0 +1,249 @@
+/* Rotating cake hero — every size is in design units: calc(N * var(--u)) */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--page-fg);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.ready {
+  opacity: 1;
+}
+
+.waves {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.14)' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-size: calc(120 * var(--u)) calc(28 * var(--u));
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(20, 10, 40, 0.2) 100%);
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--sw) * var(--u));
+  height: calc(var(--sh) * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: center;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+.ring {
+  display: block;
+}
+.cake {
+  border-radius: 50%;
+  display: block;
+}
+.cakeShadow {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(25, 12, 45, 0.3) 0%, rgba(25, 12, 45, 0.14) 48%, transparent 70%);
+}
+
+/* cake name — centred under the front cake */
+.name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--name-top) * var(--u));
+  text-align: center;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+.nameMain {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: max(14px, calc(30 * var(--u)));
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.nameSub {
+  margin-top: calc(8 * var(--u));
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: max(9px, calc(13 * var(--u)));
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* left copy column (desktop) */
+.copy {
+  position: absolute;
+  left: calc(150 * var(--u));
+  top: calc(var(--copy-top) * var(--u));
+  width: calc(300 * var(--u));
+  z-index: 6;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  font-weight: 600;
+  font-size: max(9px, calc(13 * var(--u)));
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: calc(48 * var(--u));
+  height: max(1px, calc(1.5 * var(--u)));
+  background: currentColor;
+}
+.eyebrow::after {
+  margin-left: calc(-6 * var(--u));
+}
+.desc {
+  margin-top: calc(18 * var(--u));
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: 1.55;
+  opacity: 0.85;
+  min-height: calc(75 * var(--u));
+  will-change: opacity, transform;
+}
+.buy {
+  margin-top: calc(20 * var(--u));
+  display: inline-grid;
+  place-items: center;
+  width: calc(170 * var(--u));
+  height: calc(52 * var(--u));
+  min-height: 36px;
+  min-width: 120px;
+  border: max(1.5px, calc(2 * var(--u))) solid currentColor;
+  border-radius: calc(10 * var(--u));
+  font-weight: 600;
+  font-size: max(10px, calc(14 * var(--u)));
+  letter-spacing: 0.2em;
+  color: inherit;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.buy:hover {
+  background: var(--page-fg);
+  color: var(--page-bg);
+}
+
+/* right column (desktop): counter + progress dots */
+.counter {
+  position: absolute;
+  right: calc(150 * var(--u));
+  top: calc(var(--copy-top) * var(--u));
+  z-index: 6;
+  text-align: right;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  font-size: max(10px, calc(14 * var(--u)));
+}
+.counterNum {
+  font-family: var(--font-title), sans-serif;
+  font-size: max(28px, calc(56 * var(--u)));
+  letter-spacing: 0;
+  line-height: 1;
+}
+.dots {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(10 * var(--u));
+  margin-top: calc(18 * var(--u));
+}
+.dot {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  min-width: 7px;
+  min-height: 7px;
+  border-radius: 99px;
+  border: max(1px, calc(1.5 * var(--u))) solid currentColor;
+  transition: width 0.4s ease, background 0.4s ease;
+  cursor: pointer;
+}
+.dotActive {
+  width: calc(30 * var(--u));
+  background: currentColor;
+}
+
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--title-top) * var(--u));
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-title), sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sprinkle {
+  position: absolute;
+  z-index: 2;
+  border-radius: 99px;
+  pointer-events: none;
+  box-shadow: 0 calc(3 * var(--u)) calc(5 * var(--u)) rgba(25, 12, 45, 0.18);
+  animation: bob 4s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    translate: 0 calc(10 * var(--u));
+  }
+}
+
+/* ---------- portrait (phones / tablets upright) ---------- */
+.portrait .copy {
+  left: 0;
+  right: 0;
+  width: auto;
+  text-align: center;
+  padding: 0 calc(28 * var(--u));
+}
+.portrait .eyebrow {
+  justify-content: center;
+}
+.portrait .eyebrow::before,
+.portrait .eyebrow::after {
+  width: calc(32 * var(--u));
+}
+.portrait .desc {
+  margin-top: calc(10 * var(--u));
+  min-height: calc(60 * var(--u));
+}
+.portrait .buy {
+  margin-top: calc(10 * var(--u));
+}
+.portrait .nameMain {
+  font-size: max(14px, calc(22 * var(--u)));
+  letter-spacing: 0.12em;
+}
+.portrait .counter {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    transition: none;
+  }
+  .sprinkle {
+    animation: none;
+  }
+}
