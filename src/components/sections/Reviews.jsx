@@ -150,7 +150,7 @@ export default function Reviews() {
 
       {/* clothesline */}
       <div className="relative min-h-0 flex-1">
-        <div ref={track} className="absolute left-0 top-[64px] flex items-start gap-10 px-[8vw] will-change-transform md:top-[80px] md:gap-16">
+        <div ref={track} className="absolute left-0 top-[64px] flex items-start gap-10 px-[8vw] md:top-[80px] md:gap-16">
           {/* the rope moves with the cards */}
           <div
             className="absolute -left-[50vw] -right-[50vw] top-[-4px] h-[9px] rounded-full"

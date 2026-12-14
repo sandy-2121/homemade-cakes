@@ -115,7 +115,7 @@ export default function Cakes() {
       <div className="flex min-h-0 flex-1 items-center">
         <div
           ref={track}
-          className="flex items-center gap-6 will-change-transform md:gap-10"
+          className="flex items-center gap-6 md:gap-10"
           style={{ paddingInline: "calc(50vw - var(--card-w) / 2)", "--card-w": "min(370px, max(26vw, min(70vw, 320px)), calc((100svh - 300px) * 0.62))" }}
         >
           {PRODUCTS.map((p, i) => (

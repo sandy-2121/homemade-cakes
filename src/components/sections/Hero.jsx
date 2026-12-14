@@ -77,6 +77,7 @@ export default function Hero() {
     let L = null; // current layout (design units)
     let active = true; // hero owns the page colours while it's in view
     let shown = -1; // cake index currently shown in the labels
+    let lastBg = "", lastFg = "";
     let raf = 0;
     let cancelled = false;
 
@@ -158,8 +159,14 @@ export default function Hero() {
 
       // page colours crossfade during the turn
       if (active) {
-        root.style.setProperty("--page-bg", t ? mix(cur.bg, nxt.bg, t) : cur.bg);
-        root.style.setProperty("--page-fg", t ? mix(cur.ink, nxt.ink, t) : cur.ink);
+        const bg = t ? mix(cur.bg, nxt.bg, t) : cur.bg;
+        const fg = t ? mix(cur.ink, nxt.ink, t) : cur.ink;
+        if (bg !== lastBg || fg !== lastFg) {
+          root.style.setProperty("--page-bg", bg);
+          root.style.setProperty("--page-fg", fg);
+          lastBg = bg;
+          lastFg = fg;
+        }
       }
 
       // labels: old name fades up & out, new one fades in from below
@@ -226,7 +233,7 @@ export default function Hero() {
         phaseStart += hold + turn;
         p = step;
       }
-      render(p);
+      if (active) render(p);
       raf = requestAnimationFrame(frame);
     }
 
@@ -237,7 +244,10 @@ export default function Hero() {
       end: "bottom 55%",
       onToggle: (self) => {
         active = self.isActive;
-        if (active) gsap.killTweensOf(root);
+        if (active) {
+          gsap.killTweensOf(root);
+          lastBg = lastFg = ""; // force a repaint of the hero colours
+        }
       },
     });
 
